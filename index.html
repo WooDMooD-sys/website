@@ -143,6 +143,25 @@
 
     .slide.active { opacity: 1; }
 
+    /* ── Hero title, centered over the slideshow ── */
+    .hero-title {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      max-width: 78vw;
+      margin: 0;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: bold;
+      color: #fff;
+      font-size: clamp(20px, 3.1vw, 42px);
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6), 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
     /* ── Certification badges, left edge of the slideshow ── */
     .slide-badges {
       position: absolute;
@@ -377,6 +396,14 @@
 
       .feat-label { font-size: 7px; letter-spacing: 0.08em; }
 
+      /* Hero title: smaller and higher on mobile's short slideshow */
+      .hero-title {
+        top: 8%;
+        max-width: 90vw;
+        font-size: clamp(15px, 4.4vw, 22px);
+        line-height: 1.3;
+      }
+
       /* Certification badges: smaller, leave room for feature bar */
       .slide-badges {
         bottom: 50px;
@@ -433,11 +460,10 @@
 
   </header>
 
-  <!-- Visually hidden H1 for SEO — not shown on screen -->
-  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">WooDMooD — Poêle à Bûches Autonome et Connecté, Made in France</h1>
-
   <!-- ══ Slideshow ══ -->
   <section class="slideshow" id="slideshow">
+
+    <h1 class="hero-title">WooDMooD — Poêle à Bûches Autonome et Connecté, Made in France</h1>
 
     <div class="slide active" style="background-image: url('img/slides/slide1.jpeg')"></div>
     <div class="slide"       style="background-image: url('img/slides/slide2.jpeg')"></div>
