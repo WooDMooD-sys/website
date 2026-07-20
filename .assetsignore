@@ -1,0 +1,5 @@
+.git
+.claude
+.wrangler
+node_modules
+src
