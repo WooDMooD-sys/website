@@ -323,6 +323,75 @@
       transition: all 0.3s;
     }
 
+    /* ── Footer ── */
+    .site-footer {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-grid {
+      display: flex;
+    }
+
+    .footer-col {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .footer-col + .footer-col { border-left: 1px solid #000; }
+
+    .footer-logo { height: 44px; width: auto; }
+
+    .footer-tagline {
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.6;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .footer-heading {
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .footer-col a {
+      color: #000;
+      text-decoration: none;
+      font-size: clamp(12px, 1vw, 14px);
+    }
+
+    .footer-col a:hover { opacity: 0.6; }
+
+    .footer-email {
+      color: #1a0dab !important;
+      text-decoration: underline !important;
+    }
+
+    .footer-col p {
+      font-size: clamp(12px, 1vw, 14px);
+      margin: 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid #000;
+      padding: 14px 32px;
+      font-size: clamp(11px, 0.9vw, 13px);
+      color: rgba(0,0,0,0.8);
+    }
+
     /* ── Mobile breakpoint ── */
     @media (max-width: 768px) {
 
@@ -432,6 +501,11 @@
 
       .alt-section-title { font-size: 16px; }
       .alt-section-text  { font-size: 13px; }
+
+      /* Footer: stack columns */
+      .footer-grid { flex-direction: column; }
+      .footer-col + .footer-col { border-left: none; border-top: 1px solid #000; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
     }
   </style>
 </head>
@@ -562,6 +636,33 @@
       <div class="alt-slide active"><img src="img/slides/automatique.jpg" alt="Chauffage économique"></div>
     </div>
   </section>
+
+  <!-- ══ Footer ══ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="logo.png" alt="WooDMooD logo" class="footer-logo">
+        <p class="footer-tagline">WooDMooD développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigation</h3>
+        <a href="/histoire">Histoire</a>
+        <a href="/produits">Produit</a>
+        <a href="/showrooms">Showrooms</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Information de contact</h3>
+        <a href="mailto:connectwoodmood@gmail.com" class="footer-email">connectwoodmood@gmail.com</a>
+        <p>06 50 77 16 60</p>
+        <p>Angers, France</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© WooDMooD 2026 - Tous droits réservés</span>
+      <span>CGV | Mentions légales | Politique de confidentialité</span>
+    </div>
+  </footer>
 
   <script>
     /* ── Hamburger toggle ── */
