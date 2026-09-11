@@ -10,6 +10,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === "/produits" || url.pathname === "/produits.html" || url.pathname === "/produits/") {
+      url.pathname = "/poele-a-bois-automatique";
+      return Response.redirect(url.toString(), 301);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
