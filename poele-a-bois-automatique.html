@@ -29,6 +29,17 @@
     "publisher": { "@type": "Organization", "name": "WooDMooD", "logo": { "@type": "ImageObject", "url": "https://connectwoodmood.com/woodmood-logo.png" } }
   }
   </script>
+  <!-- JSON-LD: Product -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Poêle à Bûches Autonome WooDMooD",
+    "brand": { "@type": "Brand", "name": "WooDMooD" },
+    "description": "Poêle à bûches avec insertion automatique de bûches, 8h d'autonomie, pilotage par application mobile. Certifié CE, breveté, fabriqué en France.",
+    "offers": { "@type": "Offer", "priceCurrency": "EUR", "price": "4999", "availability": "https://schema.org/InStock" }
+  }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -586,6 +597,78 @@
         height: 340px;
       }
     }
+    /* ── Cookie consent banner ── */
+    .cookie-banner {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 18px 6vw;
+      background: rgba(8,8,8,0.97);
+      border-top: 1px solid rgba(255,160,50,0.25);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .cookie-banner.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .cookie-text a {
+      color: rgba(255,160,50,0.9);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .cookie-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .cookie-btn.cookie-accept {
+      background: rgba(255,160,50,0.9);
+      border-color: rgba(255,160,50,0.9);
+      color: #000;
+    }
+
+    .cookie-btn.cookie-accept:hover { background: rgba(255,160,50,1); }
+
+    @media (max-width: 640px) {
+      .cookie-banner { flex-direction: column; align-items: stretch; padding: 16px 6vw; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -597,8 +680,8 @@
       <span class="brand-name" id="brandName">WooDMooD</span>
     </a>
     <nav class="header-nav" id="headerNav">
-      <a href="/histoire">Histoire</a>
       <a href="/poele-a-bois-automatique" class="active">Produit</a>
+      <a href="/histoire">Histoire</a>
       <a href="/showrooms">Showrooms</a>
       <a href="/contact">Contact</a>
     </nav>
@@ -715,7 +798,7 @@
           <li>Un conduit de 150mm de diamètre</li>
         </ul>
         <h3 class="nav-panel-title">Encombrement</h3>
-        <img src="img/produits/poele-a-buches-dimensions-encombrement-woodmood.jpg" alt="Dimensions et encombrement du poêle à bûches WooDMooD" style="max-width:100%; height:auto; margin-top:12px;">
+        <img src="img/produits/poele-a-buches-dimensions-encombrement-woodmood.jpg?v=2" alt="Dimensions et encombrement du poêle à bûches WooDMooD" style="max-width:100%; height:auto; margin-top:12px;">
       </div>
     </div>
 
@@ -1062,6 +1145,34 @@
         cur = (cur + 1) % slides.length;
         slides[cur].classList.add('active');
       }, 2000);
+    })();
+  </script>
+
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p class="cookie-text">
+      Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du site, aucun cookie de mesure d'audience ou publicitaire.
+      <a href="/politique-de-confidentialite">En savoir plus</a>
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-refuse" id="cookieRefuse" type="button">Refuser</button>
+      <button class="cookie-btn cookie-accept" id="cookieAccept" type="button">Accepter</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var KEY = 'wm_cookie_consent';
+      var banner = document.getElementById('cookieBanner');
+      if (!banner) return;
+      var stored;
+      try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+      if (!stored) banner.classList.remove('hidden');
+      function setConsent(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        banner.classList.add('hidden');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function() { setConsent('accepted'); });
+      document.getElementById('cookieRefuse').addEventListener('click', function() { setConsent('refused'); });
     })();
   </script>
 </body>
