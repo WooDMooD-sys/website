@@ -158,12 +158,11 @@
       .partners-badge { height: 80px; }
     }
 
-    /* ── Histoire content — grows to fill viewport ── */
+    /* ── Histoire content ── */
     .page-content {
       background: #fff;
-      padding: 0 8vw 40px;
+      padding: 0 8vw 50px;
       padding-top: 15vh;
-      min-height: calc(100vh - 120px);
     }
     .page-content-inner { max-width: 760px; }
 
@@ -201,26 +200,47 @@
     }
 
     /* photo to the left of the word mosaic, aligned under the page title */
-    .story-photo {
+    .story-photo-wrap {
       position: absolute;
       left: 8vw;
       top: 0;
       height: 320px;
-      width: auto;
       max-width: 38vw;
+    }
+
+    .story-photo {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
       object-fit: cover;
       border-radius: 4px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.15);
     }
 
+    .story-photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px 8px;
+      background: linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0));
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-align: center;
+      border-radius: 0 0 4px 4px;
+    }
+
     @media (max-width: 620px) {
-      .story-stage { min-height: 650px !important; }
-      .story-photo {
+      .story-stage { min-height: 590px !important; }
+      .story-photo-wrap {
         left: 50%;
         top: 0;
         transform: translateX(-50%);
         height: 320px;
-        width: auto;
         max-width: 70vw;
       }
       .story-mosaic {
@@ -295,6 +315,209 @@
       .story-mosaic { width: 92vw; transform: translateX(-50%) scale(0.72); transform-origin: top center; }
     }
 
+    /* ── Notre histoire — timeline + founders ── */
+    .history-section {
+      background: #fff;
+      padding: 10px 8vw 90px;
+      margin-top: -1px; /* hide sub-pixel seam (black body) between the two white sections */
+      font-family: 'Montserrat', sans-serif;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .history-inner { max-width: 880px; margin: 0 auto; }
+
+    .history-kicker {
+      font-size: 13px;
+      font-weight: bold;
+      color: rgba(255,160,50,0.95);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .history-heading {
+      font-size: 26px;
+      font-weight: bold;
+      color: rgba(0,0,0,0.85);
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .history-heading::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 2px;
+      background: rgba(255,160,50,0.85);
+      margin: 18px auto 0;
+    }
+
+    .timeline {
+      position: relative;
+      list-style: none;
+    }
+
+    /* vertical rail between the date column and the text column */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 6px; bottom: 6px;
+      left: 168px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(255,160,50,0.6), rgba(255,160,50,0.15));
+    }
+
+    .milestone {
+      position: relative;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      column-gap: 56px;
+      padding-bottom: 48px;
+    }
+
+    .milestone:last-child { padding-bottom: 0; }
+
+    .milestone::before {
+      content: '';
+      position: absolute;
+      left: 163px;
+      top: 6px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid rgba(255,160,50,0.95);
+    }
+
+    .milestone:last-child::before {
+      background: rgba(255,160,50,0.95);
+      box-shadow: 0 0 0 6px rgba(255,160,50,0.18);
+    }
+
+    .milestone-date {
+      text-align: right;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.45);
+      padding-top: 2px;
+    }
+
+    .milestone-date strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: rgba(255,160,50,0.95);
+      margin-top: 4px;
+    }
+
+    .milestone h3 {
+      font-size: 18px;
+      font-weight: bold;
+      color: rgba(0,0,0,0.85);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .milestone p {
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .milestone p + p { margin-top: 10px; }
+
+    .milestone-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .milestone-tags span {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border: 1px solid rgba(255,160,50,0.5);
+      border-radius: 20px;
+      color: rgba(0,0,0,0.7);
+    }
+
+    /* founders */
+    .founders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    .founders-title {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: bold;
+      color: rgba(255,160,50,0.95);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .founder {
+      background: #111;
+      color: rgba(255,255,255,0.72);
+      padding: 28px 30px;
+      border-radius: 4px;
+      border-top: 2px solid rgba(255,160,50,0.85);
+    }
+
+    .founder-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    .founder-age {
+      font-size: 13px;
+      color: rgba(255,160,50,0.9);
+      letter-spacing: 0.1em;
+      margin-left: 8px;
+    }
+
+    .founder p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    /* scroll reveal, same blur→sharp feel as the word mosaic */
+    .reveal {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(14px);
+      transition: opacity 800ms cubic-bezier(0.25,0.46,0.45,0.94),
+                  transform 800ms cubic-bezier(0.25,0.46,0.45,0.94),
+                  filter 800ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .reveal.visible { opacity: 1; filter: blur(0); transform: none; }
+
+    @media (max-width: 620px) {
+      .history-section { padding: 30px 16px 60px; }
+      .history-heading { font-size: 21px; margin-bottom: 40px; }
+      .timeline::before { left: 5px; }
+      .milestone {
+        grid-template-columns: 1fr;
+        padding-left: 30px;
+        padding-bottom: 36px;
+      }
+      .milestone::before { left: 0; }
+      .milestone-date { text-align: left; margin-bottom: 8px; }
+      .milestone-date strong { display: inline; font-size: 26px; margin-left: 6px; }
+      .founders { grid-template-columns: 1fr; margin-top: 56px; }
+    }
+
     /* ── Partenaires section ── */
     .partners-section {
       background: #000;
@@ -357,6 +580,78 @@
       width: auto;
       filter: invert(1);
     }
+    /* ── Cookie consent banner ── */
+    .cookie-banner {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 18px 6vw;
+      background: rgba(8,8,8,0.97);
+      border-top: 1px solid rgba(255,160,50,0.25);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .cookie-banner.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .cookie-text a {
+      color: rgba(255,160,50,0.9);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .cookie-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .cookie-btn.cookie-accept {
+      background: rgba(255,160,50,0.9);
+      border-color: rgba(255,160,50,0.9);
+      color: #000;
+    }
+
+    .cookie-btn.cookie-accept:hover { background: rgba(255,160,50,1); }
+
+    @media (max-width: 640px) {
+      .cookie-banner { flex-direction: column; align-items: stretch; padding: 16px 6vw; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -368,8 +663,8 @@
       <span class="brand-name" id="brandName">WooDMooD</span>
     </a>
     <nav class="header-nav" id="headerNav">
-      <a href="/histoire" class="active">Histoire</a>
       <a href="/poele-a-bois-automatique">Produit</a>
+      <a href="/histoire" class="active">Histoire</a>
       <a href="/showrooms">Showrooms</a>
       <a href="/contact">Contact</a>
     </nav>
@@ -386,9 +681,86 @@
     </div>
     <p class="story-intro">L'aventure a commencé début 2024</p>
     <div id="storyStage" class="story-stage">
-      <img src="img/histoire/equipe-woodmood-poele-a-buches-automatique-fabrique-en-france.jpg" alt="L'équipe WooDMooD aux côtés du poêle à bûches automatique fabriqué en France" class="story-photo">
+      <div class="story-photo-wrap">
+        <img src="img/histoire/equipe-woodmood-poele-a-buches-automatique-fabrique-en-france.jpg" alt="L'équipe WooDMooD aux côtés du poêle à bûches automatique fabriqué en France" class="story-photo">
+        <p class="story-photo-caption">Les fondateurs : Olivier et Henri de Longeaux</p>
+      </div>
     </div>
   </section>
+
+  <!-- Notre histoire -->
+  <section class="history-section">
+    <div class="history-inner">
+      <p class="history-kicker reveal">Notre histoire</p>
+      <h2 class="history-heading reveal">D'une maison sans chauffage à un poêle qui pense pour vous</h2>
+
+      <ol class="timeline">
+        <li class="milestone reveal">
+          <div class="milestone-date">Début <strong>2023</strong></div>
+          <div>
+            <h3>Une maison à faire revivre</h3>
+            <p>Notre histoire débute avec la rénovation d'une maison inhabitée depuis plus de 50 ans : sans eau, sans électricité et sans chauffage. Côté chauffage, elle était équipée d'anciens poêles à bûches… qui réclamaient notre attention permanente.</p>
+          </div>
+        </li>
+        <li class="milestone reveal">
+          <div class="milestone-date">Une nuit <strong>2023</strong></div>
+          <div>
+            <h3>L'idée</h3>
+            <p>Il était important pour nous d'avoir un mode de chauffage sain, peu coûteux en fonctionnement et pas trop contraignant. L'idée d'un poêle à bûches automatique et connecté est alors apparue, en pleine nuit… Quelques croquis, une recherche des solutions existantes dans le commerce : rien.</p>
+          </div>
+        </li>
+        <li class="milestone reveal">
+          <div class="milestone-date">On se lance <strong>2024</strong></div>
+          <div>
+            <h3>De l'étude aux prototypes</h3>
+            <p>Henri réalise une étude approfondie, puis tout s'accélère : création de l'entreprise, dépôt de brevet en France et à l'étranger, et les prototypes s'enchaînent. Des amis, des experts et des industriels adhèrent au projet et nous aident.</p>
+          </div>
+        </li>
+        <li class="milestone reveal">
+          <div class="milestone-date">Mars <strong>2026</strong></div>
+          <div>
+            <h3>Certifié, et enfin chez vous</h3>
+            <p>Le poêle WooDMooD passe avec succès quatre certifications CE. C'est le début de la commercialisation.</p>
+            <div class="milestone-tags">
+              <span>Sécurité &amp; performance poêle à bois</span>
+              <span>Sécurité machine</span>
+              <span>Électricité</span>
+              <span>Électrostatique</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="founders">
+        <p class="founders-title reveal">Les fondateurs</p>
+        <div class="founder reveal">
+          <span class="founder-name">Olivier</span><span class="founder-age">54 ans</span>
+          <p>Dirigeant de sociétés industrielles pendant 25 ans, à l'étranger et en France.</p>
+        </div>
+        <div class="founder reveal">
+          <span class="founder-name">Henri</span><span class="founder-age">24 ans</span>
+          <p>Ingénieur mécatronique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ── Reveal history blocks as they scroll into view ── */
+    (function() {
+      var items = document.querySelectorAll('.history-section .reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function(el) { io.observe(el); });
+    })();
+  </script>
 
   <!-- Partenaires -->
   <section class="partners-section">
@@ -524,6 +896,34 @@
       current = (current + 1) % logos.length;
       logos[current].classList.add('visible');
     }, 2000);
+  </script>
+
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p class="cookie-text">
+      Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du site, aucun cookie de mesure d'audience ou publicitaire.
+      <a href="/politique-de-confidentialite">En savoir plus</a>
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-refuse" id="cookieRefuse" type="button">Refuser</button>
+      <button class="cookie-btn cookie-accept" id="cookieAccept" type="button">Accepter</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var KEY = 'wm_cookie_consent';
+      var banner = document.getElementById('cookieBanner');
+      if (!banner) return;
+      var stored;
+      try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+      if (!stored) banner.classList.remove('hidden');
+      function setConsent(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        banner.classList.add('hidden');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function() { setConsent('accepted'); });
+      document.getElementById('cookieRefuse').addEventListener('click', function() { setConsent('refused'); });
+    })();
   </script>
 </body>
 </html>
