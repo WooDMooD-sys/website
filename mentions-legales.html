@@ -230,6 +230,12 @@
       }
     }
 
+    /* ── Footer transition ── */
+    .footer-transition {
+      height: 55px;
+      background: linear-gradient(to bottom, #000, #fff);
+    }
+
     /* ── Footer ── */
     .site-footer {
       background: #fff;
@@ -254,6 +260,9 @@
 
     .footer-col + .footer-col { border-left: 1px solid #000; }
 
+    .footer-col--links { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; padding-left: 16px; padding-right: 16px; }
+    .footer-links { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; white-space: nowrap; }
+
     .footer-logo { height: 44px; width: auto; }
 
     .footer-tagline {
@@ -261,6 +270,9 @@
       line-height: 1.6;
       color: rgba(0,0,0,0.75);
     }
+
+    .footer-col .footer-brand { font-family: 'Georgia', 'Times New Roman', serif; font-size: 29px; font-weight: normal; letter-spacing: 0.06em; line-height: 1.2; color: #000; margin: 0; white-space: nowrap; /* font-size copied from header brand name via JS */ }
+    .footer-col .footer-tagline { font-size: clamp(11px, 0.85vw, 12.5px); line-height: 1.6; margin: 0; }
 
     .footer-heading {
       font-size: clamp(13px, 1.1vw, 15px);
@@ -398,18 +410,28 @@
   </section>
 
   <!-- ══ Footer ══ -->
+  <div class="footer-transition"></div>
+
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-col">
         <img src="woodmood-logo.png" alt="WooDMooD logo" class="footer-logo">
-        <p class="footer-tagline">WooDMooD développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
+        <p class="footer-brand">WooDMooD</p>
+        <p class="footer-tagline">Développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
       </div>
-      <div class="footer-col">
-        <h3 class="footer-heading">Navigation</h3>
-        <a href="/histoire">Histoire</a>
-        <a href="/poele-a-bois-automatique">Produit</a>
-        <a href="/showrooms">Showrooms</a>
-        <a href="/contact">Contact</a>
+      <div class="footer-col footer-col--links">
+        <div class="footer-links">
+          <a href="/histoire">Histoire</a>
+          <a href="/poele-a-bois-automatique">Produit</a>
+          <a href="/showrooms">Showrooms</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <a href="/faq">FAQ</a>
+          <a href="/presse">Presse</a>
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+        </div>
       </div>
       <div class="footer-col">
         <h3 class="footer-heading">Information de contact</h3>
@@ -445,6 +467,10 @@
         name.style.fontSize = mid + 'px';
         if (name.offsetWidth < logoW) lo = mid; else hi = mid;
       }
+
+      /* footer brand name: same size as the header one */
+      const fb = document.querySelector('.footer-brand');
+      if (fb) { const cs = getComputedStyle(name); fb.style.fontSize = cs.fontSize; fb.style.letterSpacing = cs.letterSpacing; }
     }
     if (document.readyState === 'complete') fitBrandName();
     else window.addEventListener('load', fitBrandName);

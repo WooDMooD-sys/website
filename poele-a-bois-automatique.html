@@ -672,6 +672,94 @@
       .cookie-actions { width: 100%; }
       .cookie-btn { flex: 1; }
     }
+
+    /* ── Footer transition ── */
+    .footer-transition {
+      height: 55px;
+      background: linear-gradient(to bottom, #000, #fff);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-grid {
+      display: flex;
+    }
+
+    .footer-col {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .footer-col + .footer-col { border-left: 1px solid #000; }
+
+    .footer-col--links { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; padding-left: 16px; padding-right: 16px; }
+    .footer-links { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; white-space: nowrap; }
+
+    .footer-logo { height: 44px; width: auto; }
+
+    .footer-tagline {
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.6;
+      color: rgba(0,0,0,0.55);
+    }
+
+    .footer-col .footer-brand { font-family: 'Georgia', 'Times New Roman', serif; font-size: 29px; font-weight: normal; letter-spacing: 0.06em; line-height: 1.2; color: #000; margin: 0; white-space: nowrap; /* font-size copied from header brand name via JS */ }
+    .footer-col .footer-tagline { font-size: clamp(11px, 0.85vw, 12.5px); line-height: 1.6; margin: 0; }
+
+    .footer-heading {
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .footer-col a {
+      color: rgba(0,0,0,0.55);
+      text-decoration: none;
+      font-size: clamp(12px, 1vw, 14px);
+    }
+
+    .footer-col a:hover { opacity: 0.6; }
+
+    .footer-email {
+      color: #1a0dab !important;
+      text-decoration: underline !important;
+    }
+
+    .footer-col p {
+      font-size: clamp(12px, 1vw, 14px);
+      margin: 0;
+      color: rgba(0,0,0,0.55);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid #000;
+      padding: 14px 32px;
+      font-size: clamp(11px, 0.9vw, 13px);
+      color: rgba(0,0,0,0.55);
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { flex-direction: column; }
+      .footer-col + .footer-col { border-left: none; border-top: 1px solid #000; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -1076,6 +1164,10 @@
         name.style.fontSize = mid + 'px';
         if (name.offsetWidth < logoW) lo = mid; else hi = mid;
       }
+
+      /* footer brand name: same size as the header one */
+      const fb = document.querySelector('.footer-brand');
+      if (fb) { const cs = getComputedStyle(name); fb.style.fontSize = cs.fontSize; fb.style.letterSpacing = cs.letterSpacing; }
     }
     if (document.readyState === 'complete') fitBrandName();
     else window.addEventListener('load', fitBrandName);
@@ -1153,6 +1245,43 @@
   </script>
 
   <!-- Cookie consent banner -->
+  <div class="footer-transition"></div>
+
+  <!-- ══ Footer ══ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="woodmood-logo.png" alt="WooDMooD logo" class="footer-logo">
+        <p class="footer-brand">WooDMooD</p>
+        <p class="footer-tagline">Développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
+      </div>
+      <div class="footer-col footer-col--links">
+        <div class="footer-links">
+          <a href="/poele-a-bois-automatique">Produit</a>
+          <a href="/histoire">Histoire</a>
+          <a href="/showrooms">Showrooms</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <a href="/faq">FAQ</a>
+          <a href="/presse">Presse</a>
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Information de contact</h3>
+        <a href="mailto:connectwoodmood@gmail.com" class="footer-email">connectwoodmood@gmail.com</a>
+        <p>06 50 77 16 60</p>
+        <p>Angers, France</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© WooDMooD 2026 - Tous droits réservés</span>
+      <span><a href="/mentions-legales" style="color:rgba(0,0,0,0.55); text-decoration:underline;">Mentions légales</a> | <a href="/politique-de-confidentialite" style="color:rgba(0,0,0,0.55); text-decoration:underline;">Politique de confidentialité</a></span>
+    </div>
+  </footer>
+
   <div class="cookie-banner hidden" id="cookieBanner">
     <p class="cookie-text">
       Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du site, aucun cookie de mesure d'audience ou publicitaire.
