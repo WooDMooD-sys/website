@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Showrooms WooDMooD — Voir le Poêle à Bûches à Angers et Orléans</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="Venez découvrir et tester le poêle à bûches WooDMooD dans nos showrooms à Angers (sur rendez-vous) et bientôt à Orléans. Voir, toucher, commander.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://connectwoodmood.com/showrooms.html">
+  <link rel="canonical" href="https://connectwoodmood.com/showrooms">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:url" content="https://connectwoodmood.com/showrooms.html">
+  <meta property="og:url" content="https://connectwoodmood.com/showrooms">
   <meta property="og:title" content="Showrooms WooDMooD — Angers et Orléans">
   <meta property="og:description" content="Découvrez le poêle à bûches autonome WooDMooD en showroom à Angers (6 rue Montrieux, sur RDV) et bientôt à Orléans.">
-  <meta property="og:image" content="https://connectwoodmood.com/img/slides/slide1.jpeg">
+  <meta property="og:image" content="https://connectwoodmood.com/img/slides/poele-a-buches-autonome-salon-familial-woodmood.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "WooDMooD Showroom Angers",
-    "image": "https://connectwoodmood.com/img/slides/slide1.jpeg",
-    "url": "https://connectwoodmood.com/showrooms.html",
+    "image": "https://connectwoodmood.com/img/slides/poele-a-buches-autonome-salon-familial-woodmood.jpg",
+    "url": "https://connectwoodmood.com/showrooms",
     "telephone": "+33-6-50-77-16-60",
     "address": {
       "@type": "PostalAddress",
@@ -30,7 +33,11 @@
       "addressCountry": "FR"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 47.4659, "longitude": -0.5580 },
-    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "description": "Sur rendez-vous uniquement" }
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "12:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "15:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00" }
+    ]
   }
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
@@ -128,7 +135,7 @@
       padding-top: 15vh;
     }
 
-    .page-content-inner { max-width: 760px; }
+    .page-content-inner { max-width: 920px; }
 
     .page-title {
       font-family: 'Montserrat', sans-serif;
@@ -166,7 +173,21 @@
       padding-top: 3px;
     }
 
+    .location-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .location-top {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
     .location-address {
+      flex: 1 1 140px;
       font-family: 'Montserrat', sans-serif;
       font-size: 15px;
       line-height: 1.85;
@@ -174,11 +195,110 @@
       letter-spacing: 0.03em;
     }
 
+    .location-photo {
+      flex: 0 1 200px;
+      width: 200px;
+      max-width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(255,160,50,0.15);
+      box-shadow: 0 10px 34px rgba(0,0,0,0.4);
+    }
+
     .location-city {
       color: rgba(255,255,255,0.7);
       font-weight: bold;
       font-style: normal;
     }
+
+    /* ── Hours card ── */
+    .hours-card {
+      padding: 20px 24px;
+      max-width: 380px;
+      border: 1px solid rgba(255,160,50,0.18);
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(255,160,50,0.06), rgba(255,160,50,0.01));
+    }
+
+    .hours-card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,160,50,0.85);
+      margin-bottom: 16px;
+    }
+
+    .hours-icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .hours-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .hours-day {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed rgba(255,255,255,0.09);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+    }
+
+    .hours-day:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .hours-days {
+      color: rgba(255,255,255,0.78);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .hours-time {
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .hours-day--closed .hours-time {
+      color: rgba(255,255,255,0.28);
+      font-style: italic;
+    }
+
+    .rdv-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255,160,50,0.4);
+      border-radius: 2px;
+      background: rgba(255,160,50,0.07);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,160,50,0.9);
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .rdv-cta:hover {
+      background: rgba(255,160,50,0.16);
+      border-color: rgba(255,160,50,0.7);
+      transform: translateY(-1px);
+    }
+
+    .rdv-icon { width: 13px; height: 13px; flex-shrink: 0; }
 
     /* ── Map ── */
     .map-wrap {
@@ -232,6 +352,12 @@
     @media (max-width: 560px) {
       .location-row { grid-template-columns: 1fr; gap: 12px; }
       .map-wrap { height: 300px; }
+      .hours-card { max-width: none; padding: 18px 20px; }
+    }
+
+    @media (max-width: 400px) {
+      .location-top { flex-direction: column; }
+      .location-photo { width: 100%; height: 180px; }
     }
 
     .nav-toggle {
@@ -277,26 +403,186 @@
         border-bottom: 1px solid rgba(255,255,255,0.06);
       }
     }
+    /* ── Cookie consent banner ── */
+    .cookie-banner {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 18px 6vw;
+      background: rgba(8,8,8,0.97);
+      border-top: 1px solid rgba(255,160,50,0.25);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .cookie-banner.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .cookie-text a {
+      color: rgba(255,160,50,0.9);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .cookie-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .cookie-btn.cookie-accept {
+      background: rgba(255,160,50,0.9);
+      border-color: rgba(255,160,50,0.9);
+      color: #000;
+    }
+
+    .cookie-btn.cookie-accept:hover { background: rgba(255,160,50,1); }
+
+    @media (max-width: 640px) {
+      .cookie-banner { flex-direction: column; align-items: stretch; padding: 16px 6vw; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+
+    /* ── Footer transition ── */
+    .footer-transition {
+      height: 55px;
+      background: linear-gradient(to bottom, #000, #fff);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-grid {
+      display: flex;
+    }
+
+    .footer-col {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .footer-col + .footer-col { border-left: 1px solid #000; }
+
+    .footer-col--links { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; padding-left: 16px; padding-right: 16px; }
+    .footer-links { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; white-space: nowrap; }
+
+    .footer-logo { height: 44px; width: auto; }
+
+    .footer-tagline {
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.6;
+      color: rgba(0,0,0,0.55);
+    }
+
+    .footer-col .footer-brand { font-family: 'Georgia', 'Times New Roman', serif; font-size: 29px; font-weight: normal; letter-spacing: 0.06em; line-height: 1.2; color: #000; margin: 0; white-space: nowrap; /* font-size copied from header brand name via JS */ }
+    .footer-col .footer-tagline { font-size: clamp(11px, 0.85vw, 12.5px); line-height: 1.6; margin: 0; }
+
+    .footer-heading {
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .footer-col a {
+      color: rgba(0,0,0,0.55);
+      text-decoration: none;
+      font-size: clamp(12px, 1vw, 14px);
+    }
+
+    .footer-col a:hover { opacity: 0.6; }
+
+    .footer-email {
+      color: #1a0dab !important;
+      text-decoration: underline !important;
+    }
+
+    .footer-col p {
+      font-size: clamp(12px, 1vw, 14px);
+      margin: 0;
+      color: rgba(0,0,0,0.55);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid #000;
+      padding: 14px 32px;
+      font-size: clamp(11px, 0.9vw, 13px);
+      color: rgba(0,0,0,0.55);
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { flex-direction: column; }
+      .footer-col + .footer-col { border-left: none; border-top: 1px solid #000; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+    }
   </style>
 </head>
 <body>
 
   <!-- Fixed header -->
   <header class="site-header">
-    <a href="index.html" class="brand-wrap" id="brandWrap">
-      <img src="logo.png" class="brand-logo" id="brandLogo" alt="WooDMooD logo">
+    <a href="/" class="brand-wrap" id="brandWrap">
+      <img src="woodmood-logo.png" class="brand-logo" id="brandLogo" alt="WooDMooD logo">
       <span class="brand-name" id="brandName">WooDMooD</span>
     </a>
     <nav class="header-nav" id="headerNav">
-      <a href="histoire.html">Histoire</a>
-      <a href="produits.html">Produit</a>
-      <a href="showrooms.html" class="active">Showrooms</a>
-      <a href="contact.html">Contact</a>
+      <a href="/poele-a-bois-automatique">Produit</a>
+      <a href="/histoire">Histoire</a>
+      <a href="/showrooms" class="active">Showrooms</a>
+      <a href="/contact">Contact</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
-    <div class="wm-macaron-text"><span>Poêles à Bûches</span><span>Autonomes et Connectés</span></div>
+    <div class="wm-macaron-text"><span>Poêle à Bûches</span><span>Autonome et Connecté</span></div>
   </header>
 
   <!-- Showrooms content -->
@@ -311,11 +597,40 @@
 
         <div class="location-row">
           <span class="location-label">Localisations</span>
-          <div class="location-address">
-            <span class="location-city">Angers</span><br>
-            6 rue Montrieux<br>
-            49100 ANGERS<br>
-            sur rendez-vous au 06 50 77 16 60
+          <div class="location-content">
+            <div class="location-top">
+              <div class="location-address">
+                <span class="location-city">Angers</span><br>
+                6 rue Montrieux<br>
+                49100 ANGERS
+              </div>
+              <img src="img/showrooms/entree-showroom-woodmood-angers-6-rue-montrieux.jpg" alt="Entrée du showroom WooDMooD, 6 rue Montrieux à Angers" class="location-photo" loading="lazy">
+            </div>
+
+            <div class="hours-card">
+              <div class="hours-card-title">
+                <svg class="hours-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                Horaires d'ouverture
+              </div>
+              <div class="hours-grid">
+                <div class="hours-day">
+                  <span class="hours-days">Lun – Ven</span>
+                  <span class="hours-time">9h–12h · 15h–18h</span>
+                </div>
+                <div class="hours-day">
+                  <span class="hours-days">Samedi</span>
+                  <span class="hours-time">9h–12h</span>
+                </div>
+                <div class="hours-day hours-day--closed">
+                  <span class="hours-days">Dimanche</span>
+                  <span class="hours-time">Fermé</span>
+                </div>
+              </div>
+              <a href="tel:0650771660" class="rdv-cta">
+                <svg class="rdv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Sur rendez-vous · 06 50 77 16 60
+              </a>
+            </div>
           </div>
         </div>
 
@@ -355,6 +670,10 @@
         name.style.fontSize = mid + 'px';
         if (name.offsetWidth < logoW) lo = mid; else hi = mid;
       }
+
+      /* footer brand name: same size as the header one */
+      const fb = document.querySelector('.footer-brand');
+      if (fb) { const cs = getComputedStyle(name); fb.style.fontSize = cs.fontSize; fb.style.letterSpacing = cs.letterSpacing; }
     }
     if (document.readyState === 'complete') fitBrandName();
     else window.addEventListener('load', fitBrandName);
@@ -388,6 +707,71 @@
     });
 
     map.setView([48.5, 1.8], 6);
+  </script>
+
+  <!-- Cookie consent banner -->
+  <div class="footer-transition"></div>
+
+  <!-- ══ Footer ══ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="woodmood-logo.png" alt="WooDMooD logo" class="footer-logo">
+        <p class="footer-brand">WooDMooD</p>
+        <p class="footer-tagline">Développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
+      </div>
+      <div class="footer-col footer-col--links">
+        <div class="footer-links">
+          <a href="/poele-a-bois-automatique">Produit</a>
+          <a href="/histoire">Histoire</a>
+          <a href="/showrooms">Showrooms</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <a href="/faq">FAQ</a>
+          <a href="https://www.neozone.org/innovation/pere-et-fils-ils-inventent-un-poele-a-bois-qui-salimente-tout-seul-en-buches-pendant-plusieurs-heures/" target="_blank" rel="noopener">Presse</a>
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Information de contact</h3>
+        <a href="mailto:connectwoodmood@gmail.com" class="footer-email">connectwoodmood@gmail.com</a>
+        <p>06 50 77 16 60</p>
+        <p>Angers, France</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© WooDMooD 2026 - Tous droits réservés</span>
+      <span><a href="/mentions-legales" style="color:rgba(0,0,0,0.55); text-decoration:underline;">Mentions légales</a> | <a href="/politique-de-confidentialite" style="color:rgba(0,0,0,0.55); text-decoration:underline;">Politique de confidentialité</a></span>
+    </div>
+  </footer>
+
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p class="cookie-text">
+      Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du site, aucun cookie de mesure d'audience ou publicitaire.
+      <a href="/politique-de-confidentialite">En savoir plus</a>
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-refuse" id="cookieRefuse" type="button">Refuser</button>
+      <button class="cookie-btn cookie-accept" id="cookieAccept" type="button">Accepter</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var KEY = 'wm_cookie_consent';
+      var banner = document.getElementById('cookieBanner');
+      if (!banner) return;
+      var stored;
+      try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+      if (!stored) banner.classList.remove('hidden');
+      function setConsent(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        banner.classList.add('hidden');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function() { setConsent('accepted'); });
+      document.getElementById('cookieRefuse').addEventListener('click', function() { setConsent('refused'); });
+    })();
   </script>
 
 </body>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales — WooDMooD</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Mentions légales du site connectwoodmood.com : éditeur, hébergement, protection des données personnelles, cookies et conditions d'utilisation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://connectwoodmood.com/mentions-legales">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://connectwoodmood.com/mentions-legales">
+  <meta property="og:title" content="Mentions légales — WooDMooD">
+  <meta property="og:description" content="Mentions légales du site connectwoodmood.com : éditeur, hébergement, protection des données personnelles, cookies et conditions d'utilisation.">
+  <meta property="og:image" content="https://connectwoodmood.com/img/slides/poele-a-buches-autonome-salon-familial-woodmood.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: #000;
+    }
+
+    /* ── Fixed header ── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 15vh;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding: 0 6vw;
+      background: rgba(0, 0, 0, 0.88);
+      border-bottom: 1px solid rgba(255, 160, 50, 0.12);
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: clamp(32px, 5vh, 58px);
+      width: auto;
+      display: block;
+      filter: invert(1) opacity(0.68);
+    }
+
+    .brand-name {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-weight: normal;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 3.8vw, 60px);
+    }
+
+    .wm-macaron-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      margin-right: -2vw;
+    }
+
+    .wm-macaron-text span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: bold;
+      color: rgba(255, 160, 50, 0.88);
+      letter-spacing: 0.06em;
+      font-size: clamp(10px, 1.1vw, 15px);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .header-nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(13px, 1.35vw, 19px);
+      font-weight: normal;
+      color: rgba(255, 255, 255, 0.68);
+      text-decoration: none;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: rgba(255, 160, 50, 0.9); }
+
+    /* ── Page content ── */
+    .page-content {
+      background: #000;
+      border-top: 1px solid rgba(255,160,50,0.1);
+      padding: 40px 8vw 120px;
+      padding-top: 15vh;
+    }
+
+    .page-content-inner { max-width: 760px; }
+
+    .page-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* ── Legal content ── */
+    .legal-intro {
+      border-top: 1px solid rgba(255,160,50,0.1);
+      border-bottom: 1px solid rgba(255,160,50,0.1);
+      padding: 24px 0;
+      margin: 32px 0 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .legal-intro p { margin: 0; }
+
+    .legal-content {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .legal-content h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: rgba(255,160,50,0.88);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 40px 0 14px;
+    }
+
+    .legal-content h2:first-of-type { margin-top: 0; }
+
+    .legal-content p { margin-bottom: 14px; }
+
+    .legal-content ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legal-content ul li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .legal-content ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: rgba(255,160,50,0.88);
+    }
+
+    .legal-content a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+    .legal-content a:hover { color: rgba(255,160,50,0.9); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      z-index: 200;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .site-header { height: 60px; padding: 0 4vw; }
+      .brand-logo { height: 28px; }
+      .brand-name { font-size: 13px !important; }
+      .wm-macaron-text { display: none; }
+      .nav-toggle { display: flex; }
+      .header-nav {
+        display: none;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: rgba(0,0,0,0.96);
+        flex-direction: column;
+        align-items: center;
+        gap: 0; padding: 0;
+        z-index: 150;
+        border-top: 1px solid rgba(255,160,50,0.2);
+      }
+      .header-nav.open { display: flex; }
+      .header-nav a {
+        width: 100%; text-align: center;
+        padding: 18px 0; font-size: 14px;
+        letter-spacing: 0.18em;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+    }
+
+    /* ── Footer transition ── */
+    .footer-transition {
+      height: 55px;
+      background: linear-gradient(to bottom, #000, #fff);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-grid {
+      display: flex;
+    }
+
+    .footer-col {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .footer-col + .footer-col { border-left: 1px solid #000; }
+
+    .footer-col--links { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; padding-left: 16px; padding-right: 16px; }
+    .footer-links { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; white-space: nowrap; }
+
+    .footer-logo { height: 44px; width: auto; }
+
+    .footer-tagline {
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.6;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .footer-col .footer-brand { font-family: 'Georgia', 'Times New Roman', serif; font-size: 29px; font-weight: normal; letter-spacing: 0.06em; line-height: 1.2; color: #000; margin: 0; white-space: nowrap; /* font-size copied from header brand name via JS */ }
+    .footer-col .footer-tagline { font-size: clamp(11px, 0.85vw, 12.5px); line-height: 1.6; margin: 0; }
+
+    .footer-heading {
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .footer-col a {
+      color: #000;
+      text-decoration: none;
+      font-size: clamp(12px, 1vw, 14px);
+    }
+
+    .footer-col a:hover { opacity: 0.6; }
+
+    .footer-email {
+      color: #1a0dab !important;
+      text-decoration: underline !important;
+    }
+
+    .footer-col p {
+      font-size: clamp(12px, 1vw, 14px);
+      margin: 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid #000;
+      padding: 14px 32px;
+      font-size: clamp(11px, 0.9vw, 13px);
+      color: rgba(0,0,0,0.8);
+    }
+
+    .footer-bottom a {
+      color: rgba(0,0,0,0.8);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { flex-direction: column; }
+      .footer-col + .footer-col { border-left: none; border-top: 1px solid #000; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+    }
+    /* ── Cookie consent banner ── */
+    .cookie-banner {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 18px 6vw;
+      background: rgba(8,8,8,0.97);
+      border-top: 1px solid rgba(255,160,50,0.25);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .cookie-banner.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .cookie-text a {
+      color: rgba(255,160,50,0.9);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .cookie-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .cookie-btn.cookie-accept {
+      background: rgba(255,160,50,0.9);
+      border-color: rgba(255,160,50,0.9);
+      color: #000;
+    }
+
+    .cookie-btn.cookie-accept:hover { background: rgba(255,160,50,1); }
+
+    @media (max-width: 640px) {
+      .cookie-banner { flex-direction: column; align-items: stretch; padding: 16px 6vw; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <a href="/" class="brand-wrap" id="brandWrap">
+      <img src="woodmood-logo.png" class="brand-logo" id="brandLogo" alt="WooDMooD logo">
+      <span class="brand-name" id="brandName">WooDMooD</span>
+    </a>
+    <nav class="header-nav" id="headerNav">
+      <a href="/poele-a-bois-automatique">Produit</a>
+      <a href="/histoire">Histoire</a>
+      <a href="/showrooms">Showrooms</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="wm-macaron-text"><span>Poêle à Bûches</span><span>Autonome et Connecté</span></div>
+  </header>
+
+  <!-- Mentions légales content -->
+  <section class="page-content">
+    <div class="page-content-inner">
+
+      <h1 class="page-title">Mentions légales</h1>
+
+      <div class="legal-intro">
+        <p>Le site internet connectwoodmood.com est édité par WooDMooD SAS, 6 rue Montrieux, 49100 Angers.</p>
+        <p>Directeur de publication : Olivier de Longeaux</p>
+        <p>Capital social : 50 000 €</p>
+        <p>SIRET : 983 930 637 00019</p>
+        <p>Tél : 06 50 77 16 60</p>
+      </div>
+
+      <div class="legal-content">
+
+        <h2>Hébergement du site</h2>
+        <p>Cloudflare France SAS<br>6 place de la Madeleine<br>75008 Paris</p>
+
+        <h2>Conditions d'utilisation du site WooDMooD SAS</h2>
+        <p>WooDMooD SAS a développé ce site pour l'information personnelle de ses utilisateurs. Aucune exploitation commerciale même partielle des données qui y sont présentées ne pourra être effectuée sans l'accord préalable et écrit de WooDMooD SAS. WooDMooD SAS avise les utilisateurs de ce site que la plupart des éléments de ce site sont protégés par la législation sur le droit d'auteur&nbsp;: ce peut être notamment des photographies, des articles, des dessins, des séquences animées…</p>
+        <p>Les éléments ainsi protégés sont la propriété de WooDMooD SAS ou de tiers ayant autorisé WooDMooD SAS à les exploiter. À ce titre, toute reproduction, représentation, utilisation, adaptation, modification, incorporation, traduction, commercialisation, partielles ou intégrales de ces éléments, sans l'autorisation écrite préalable de WooDMooD SAS est interdite, sous peine de constituer un délit de contrefaçon de droit d'auteur et/ou de dessins et modèles et/ou de marque, puni de deux ans d'emprisonnement et de 152 000 € d'amende.</p>
+        <p>Les informations et illustrations figurant sur les pages de ce site Internet sont basées sur les caractéristiques techniques en cours au moment de la mise en ligne ou de la mise à jour des différentes pages du site. En tout état de cause, les informations contenues sur ce site sont des informations à caractère général et n'ont pas valeur contractuelle.</p>
+
+        <h2>Protection des données personnelles</h2>
+        <p>La consultation du site connectwoodmood.com est possible sans que vous ayez à révéler votre identité ou toute autre information à caractère personnel. Concernant les informations à caractère nominatif que vous seriez amené à nous communiquer, celles-ci sont enregistrées dans un fichier automatisé par WooDMooD SAS, aux fins de traiter votre demande.</p>
+        <p>Les données collectées ne font pas l'objet de transfert à des personnes extérieures à la société WooDMooD SAS. Elles seront conservées pour une durée de 3 ans à compter de la manifestation de votre consentement. Conformément au Règlement Général sur la Protection des Données et à la loi « Informatique et Libertés », vous disposez d'un droit à la portabilité, de droits d'accès, d'effacement, de rectification de vos données, de limitation et d'opposition au traitement de vos données à caractère personnel. Vous avez enfin la possibilité d'introduire une réclamation auprès de la CNIL. Pour exercer vos droits, merci de bien vouloir contacter WooDMooD SAS à <a href="mailto:connectwoodmood@gmail.com">connectwoodmood@gmail.com</a>.</p>
+
+        <h2>Cookies</h2>
+        <p>La navigation sur le site connectwoodmood.com est susceptible de provoquer l'installation de cookie(s) sur l'ordinateur de l'utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l'identification de l'utilisateur, mais qui enregistre des informations relatives à la navigation d'un ordinateur sur un site. Les données ainsi obtenues visent à faciliter la navigation ultérieure sur le site, et ont également vocation à permettre diverses mesures de fréquentation.</p>
+        <p>Le refus d'installation d'un cookie peut entraîner l'impossibilité d'accéder à certains services. L'utilisateur peut toutefois configurer son ordinateur de la manière suivante, pour refuser l'installation des cookies :</p>
+        <ul>
+          <li><strong>Internet Explorer&nbsp;:</strong> onglet outil (pictogramme en forme de rouage en haut à droite) / options internet. Cliquez sur Confidentialité et choisissez Bloquer tous les cookies. Validez sur Ok.</li>
+          <li><strong>Firefox&nbsp;:</strong> en haut de la fenêtre du navigateur, cliquez sur le bouton Firefox, puis aller dans l'onglet Options. Cliquer sur l'onglet Vie privée. Paramétrez les Règles de conservation sur&nbsp;: utiliser les paramètres personnalisés pour l'historique. Enfin décochez-la pour désactiver les cookies.</li>
+          <li><strong>Safari&nbsp;:</strong> Cliquez en haut à droite du navigateur sur le pictogramme de menu (symbolisé par un rouage). Sélectionnez Paramètres. Cliquez sur Afficher les paramètres avancés. Dans la section « Confidentialité », cliquez sur Paramètres de contenu. Dans la section « Cookies », vous pouvez bloquer les cookies.</li>
+          <li><strong>Chrome&nbsp;:</strong> Cliquez en haut à droite du navigateur sur le pictogramme de menu (symbolisé par trois lignes horizontales). Sélectionnez Paramètres. Cliquez sur Afficher les paramètres avancés. Dans la section « Confidentialité », cliquez sur préférences. Dans l'onglet « Confidentialité », vous pouvez bloquer les cookies.</li>
+        </ul>
+
+        <h2>Liens hypertextes</h2>
+        <p>Afin de promouvoir son site et car créer des liens est la raison d'être d'internet, WooDMooD encourage tout site internet extérieur à mettre en place un lien hypertexte vers le site internet de WooDMooD sans avoir à obtenir d'autorisation au préalable, sous les conditions suivantes.</p>
+        <p>Cet usage ne doit en aucun cas :</p>
+        <ul>
+          <li>porter atteinte aux droits de WooDMooD, notamment sur son logo ou sur ses droits de propriété intellectuelle ;</li>
+          <li>servir à promouvoir une organisation, une entreprise, des produits ou des services commerciaux.</li>
+        </ul>
+        <p>De ce fait :</p>
+        <ul>
+          <li>tout lien vers le site internet de WooDMooD doit apparaître clairement comme émanant de WooDMooD (URL complète et visible) ;</li>
+          <li>le lien créé sur le site tiers pourra rediriger, au choix vers la page d'accueil du site internet de WooDMooD, ou vers une page interne dite « profonde » ;</li>
+          <li>les pages du site internet WooDMooD doivent s'ouvrir dans des nouvelles fenêtres et ne doivent pas être imbriquées à l'intérieur des pages du site tiers ;</li>
+        </ul>
+        <p>Pour toute question au sujet des liens vers le site internet de WooDMooD, n'hésitez pas à nous consulter, avec toutes les indications utiles, en adressant un courrier électronique à&nbsp;: <a href="mailto:connectwoodmood@gmail.com">connectwoodmood@gmail.com</a></p>
+        <p>En tout état de cause, WooDMooD n'est en aucun cas tenu responsable du contenu ainsi que des produits ou services proposés sur les sites auxquels le site internet de WooDMooD se trouverait lié par des liens hypertextes ou tout autre type de liens.</p>
+
+        <h2>Logo et images</h2>
+        <p>Toute demande d'autorisation pour l'utilisation du logo ou d'images WooDMooD doit être adressée à <a href="mailto:connectwoodmood@gmail.com">connectwoodmood@gmail.com</a> ou bien à l'aide du <a href="/contact">formulaire de contact</a>.</p>
+
+        <h2>Droit applicable</h2>
+        <p>Le site Internet connectwoodmood.com est soumis au droit français et est rédigé en français.</p>
+
+        <h2>Limitation de responsabilité</h2>
+        <p>Vous utilisez le site connectwoodmood.com sous votre seule et entière responsabilité.</p>
+
+        <h2>Mise à jour</h2>
+        <p>WooDMooD se réserve le droit de modifier et de mettre à jour, sans préavis et dans l'intérêt de ses clients, les présentes Conditions d'utilisation et tous les éléments, produits ou services présentés sur le site. L'ensemble de ces modifications s'impose aux internautes qui doivent consulter les présentes Conditions d'utilisation lors de chaque connexion.</p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ Footer ══ -->
+  <div class="footer-transition"></div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="woodmood-logo.png" alt="WooDMooD logo" class="footer-logo">
+        <p class="footer-brand">WooDMooD</p>
+        <p class="footer-tagline">Développe, produit et distribue des poêles à bois autonomes et connectés, fabriqués en France.</p>
+      </div>
+      <div class="footer-col footer-col--links">
+        <div class="footer-links">
+          <a href="/poele-a-bois-automatique">Produit</a>
+          <a href="/histoire">Histoire</a>
+          <a href="/showrooms">Showrooms</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <a href="/faq">FAQ</a>
+          <a href="https://www.neozone.org/innovation/pere-et-fils-ils-inventent-un-poele-a-bois-qui-salimente-tout-seul-en-buches-pendant-plusieurs-heures/" target="_blank" rel="noopener">Presse</a>
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Information de contact</h3>
+        <a href="mailto:connectwoodmood@gmail.com" class="footer-email">connectwoodmood@gmail.com</a>
+        <p>06 50 77 16 60</p>
+        <p>Angers, France</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© WooDMooD 2026 - Tous droits réservés</span>
+      <span>CGV | Mentions légales | <a href="/politique-de-confidentialite">Politique de confidentialité</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('headerNav').classList.toggle('open');
+    });
+    document.getElementById('headerNav').querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() { document.getElementById('headerNav').classList.remove('open'); });
+    });
+  </script>
+  <script>
+    function fitBrandName() {
+      const logo = document.getElementById('brandLogo');
+      const name = document.getElementById('brandName');
+      const logoW = logo.offsetWidth;
+      if (!logoW) return;
+      let lo = 6, hi = 80, mid;
+      name.style.letterSpacing = '0.06em';
+      for (let i = 0; i < 20; i++) {
+        mid = (lo + hi) / 2;
+        name.style.fontSize = mid + 'px';
+        if (name.offsetWidth < logoW) lo = mid; else hi = mid;
+      }
+
+      /* footer brand name: same size as the header one */
+      const fb = document.querySelector('.footer-brand');
+      if (fb) { const cs = getComputedStyle(name); fb.style.fontSize = cs.fontSize; fb.style.letterSpacing = cs.letterSpacing; }
+    }
+    if (document.readyState === 'complete') fitBrandName();
+    else window.addEventListener('load', fitBrandName);
+    window.addEventListener('resize', fitBrandName);
+  </script>
+
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p class="cookie-text">
+      Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du site, aucun cookie de mesure d'audience ou publicitaire.
+      <a href="/politique-de-confidentialite">En savoir plus</a>
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-refuse" id="cookieRefuse" type="button">Refuser</button>
+      <button class="cookie-btn cookie-accept" id="cookieAccept" type="button">Accepter</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var KEY = 'wm_cookie_consent';
+      var banner = document.getElementById('cookieBanner');
+      if (!banner) return;
+      var stored;
+      try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+      if (!stored) banner.classList.remove('hidden');
+      function setConsent(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        banner.classList.add('hidden');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function() { setConsent('accepted'); });
+      document.getElementById('cookieRefuse').addEventListener('click', function() { setConsent('refused'); });
+    })();
+  </script>
+</body>
+</html>
