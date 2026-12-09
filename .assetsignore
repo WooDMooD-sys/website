@@ -3,3 +3,19 @@
 .wrangler
 node_modules
 src
+# Working files: not part of the public site
+*.docx
+*.xlsx
+*.jfif
+DEPLOY.md
+Google my business/
+Logos/
+Photo Histoire/
+Photo Produits/
+Photos index/
+Screen app.jpeg
+En tête WooDMooD.jpg
+logo1.png
+macaron WM.jpeg
+# New site in progress: never deploy
+nouveau-site/
