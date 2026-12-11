@@ -93,7 +93,7 @@ function transform(rel, html, selfUrl) {
   for (const n of names) html = html.split(n).join(url(PAGES[n])).split(encodeURI(n)).join(url(PAGES[n]));
   for (const [o, n] of Object.entries(OLD_URLS)) html = html.split(SITE + o).join(SITE + n);
   if (selfUrl) html = html.replace(/href="#/g, `href="${selfUrl}#`); // ancres internes (à cause de <base>)
-  if (selfUrl) html = html.replace(/href: '#' +/g, `href: '${selfUrl}#' +`); // ancres construites en JS
+  if (selfUrl) html = html.replace(/href: '#' \+/g, `href: '${selfUrl}#' +`); // ancres construites en JS
   for (const re of SIGNS) { const m = html.match(re); if (m) problems.push(`${rel} : « ${html.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, " ").trim()} »`); }
   for (const [, l] of html.matchAll(/["'(]([^"'()\s]*\.dc\.html)/g)) if (!parts.has(decodeURIComponent(l.replace(/^\.\//, "")))) problems.push(`${rel} : lien vers une page non publiée : ${l}`);
   for (const [, l] of html.matchAll(new RegExp(esc(SITE) + "(/(?:img|video)/[^\"'\\s)]*)", "g"))) problems.push(`${rel} : ancienne adresse d'image/vidéo : ${l}`);
